@@ -30072,9 +30072,7 @@ export type ReportingMessage = {
     readonly answer: string;
     status: ReportingMessageStatusEnum;
     readonly progress: string;
-    readonly new_files: {
-        [key: string]: unknown;
-    };
+    readonly new_files: Array<string>;
     readonly files: Array<ReportingFile>;
     readonly error_message: string;
     readonly created: string;
