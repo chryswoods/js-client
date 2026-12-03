@@ -6,6 +6,8 @@ export type ClientOptions = {
 
 export type AiassistantenabledrolesEnum = 'disabled' | 'staff' | 'staff_and_support' | 'all' | 'anonymous';
 
+export type AireportingenabledrolesEnum = 'disabled' | 'staff' | 'staff_and_support';
+
 export type AccessProject = {
     name: string;
     resources: Array<AccessResource>;
@@ -2182,6 +2184,12 @@ export type ArticleCodeUpdatePreviewRequest = {
      * Filter by offering name (case-insensitive substring match).
      */
     offering_name?: string;
+};
+
+export type AskRequestRequest = {
+    prompt: string;
+    session?: string | null;
+    new_session?: boolean;
 };
 
 export type AssignmentBatch = {
@@ -6575,6 +6583,19 @@ export type ConstanceSettings = {
     AI_ASSISTANT_INJECTION_ALLOWLIST?: string;
     AI_ASSISTANT_NAME?: string;
     AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_ENABLED?: boolean;
+    AI_REPORTING_ENABLED_ROLES?: AireportingenabledrolesEnum;
+    AI_REPORTING_NAME?: string;
+    AI_REPORTING_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_LINK_DOMAINS?: string;
+    AI_REPORTING_HISTORY_QUESTIONS?: number;
+    AI_REPORTING_MAX_TURNS?: number;
+    AI_REPORTING_TOKEN_LIMIT_DAILY?: number;
+    AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET?: number;
+    AI_REPORTING_MAX_CONCURRENT_QUESTIONS?: number;
+    AI_REPORTING_MAX_QUESTIONS_PER_USER?: number;
+    AI_REPORTING_MESSAGE_RETENTION_DAYS?: number;
+    AI_REPORTING_FILE_RETENTION_DAYS?: number;
     ANONYMOUS_CHAT_USER_SLUG_SALT?: string;
     ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET?: string;
     ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES?: number;
@@ -6931,6 +6952,19 @@ export type ConstanceSettingsRequest = {
     AI_ASSISTANT_INJECTION_ALLOWLIST?: string;
     AI_ASSISTANT_NAME?: string;
     AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_ENABLED?: boolean;
+    AI_REPORTING_ENABLED_ROLES?: AireportingenabledrolesEnum;
+    AI_REPORTING_NAME?: string;
+    AI_REPORTING_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_LINK_DOMAINS?: string;
+    AI_REPORTING_HISTORY_QUESTIONS?: number;
+    AI_REPORTING_MAX_TURNS?: number;
+    AI_REPORTING_TOKEN_LIMIT_DAILY?: number;
+    AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET?: number;
+    AI_REPORTING_MAX_CONCURRENT_QUESTIONS?: number;
+    AI_REPORTING_MAX_QUESTIONS_PER_USER?: number;
+    AI_REPORTING_MESSAGE_RETENTION_DAYS?: number;
+    AI_REPORTING_FILE_RETENTION_DAYS?: number;
     ANONYMOUS_CHAT_USER_SLUG_SALT?: string;
     ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET?: string;
     ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES?: number;
@@ -10805,6 +10839,15 @@ export type GrowthPeriodEnum = 'weekly' | 'monthly';
 export type GuestOsEnum = 'DOS' | 'WIN_31' | 'WIN_95' | 'WIN_98' | 'WIN_ME' | 'WIN_NT' | 'WIN_2000_PRO' | 'WIN_2000_SERV' | 'WIN_2000_ADV_SERV' | 'WIN_XP_HOME' | 'WIN_XP_PRO' | 'WIN_XP_PRO_64' | 'WIN_NET_WEB' | 'WIN_NET_STANDARD' | 'WIN_NET_ENTERPRISE' | 'WIN_NET_DATACENTER' | 'WIN_NET_BUSINESS' | 'WIN_NET_STANDARD_64' | 'WIN_NET_ENTERPRISE_64' | 'WIN_LONGHORN' | 'WIN_LONGHORN_64' | 'WIN_NET_DATACENTER_64' | 'WIN_VISTA' | 'WIN_VISTA_64' | 'WINDOWS_7' | 'WINDOWS_7_64' | 'WINDOWS_7_SERVER_64' | 'WINDOWS_8' | 'WINDOWS_8_64' | 'WINDOWS_8_SERVER_64' | 'WINDOWS_9' | 'WINDOWS_9_64' | 'WINDOWS_9_SERVER_64' | 'WINDOWS_HYPERV' | 'FREEBSD' | 'FREEBSD_64' | 'REDHAT' | 'RHEL_2' | 'RHEL_3' | 'RHEL_3_64' | 'RHEL_4' | 'RHEL_4_64' | 'RHEL_5' | 'RHEL_5_64' | 'RHEL_6' | 'RHEL_6_64' | 'RHEL_7' | 'RHEL_7_64' | 'CENTOS' | 'CENTOS_64' | 'CENTOS_6' | 'CENTOS_6_64' | 'CENTOS_7' | 'CENTOS_7_64' | 'ORACLE_LINUX' | 'ORACLE_LINUX_64' | 'ORACLE_LINUX_6' | 'ORACLE_LINUX_6_64' | 'ORACLE_LINUX_7' | 'ORACLE_LINUX_7_64' | 'SUSE' | 'SUSE_64' | 'SLES' | 'SLES_64' | 'SLES_10' | 'SLES_10_64' | 'SLES_11' | 'SLES_11_64' | 'SLES_12' | 'SLES_12_64' | 'NLD_9' | 'OES' | 'SJDS' | 'MANDRAKE' | 'MANDRIVA' | 'MANDRIVA_64' | 'TURBO_LINUX' | 'TURBO_LINUX_64' | 'UBUNTU' | 'UBUNTU_64' | 'DEBIAN_4' | 'DEBIAN_4_64' | 'DEBIAN_5' | 'DEBIAN_5_64' | 'DEBIAN_6' | 'DEBIAN_6_64' | 'DEBIAN_7' | 'DEBIAN_7_64' | 'DEBIAN_8' | 'DEBIAN_8_64' | 'DEBIAN_9' | 'DEBIAN_9_64' | 'DEBIAN_10' | 'DEBIAN_10_64' | 'ASIANUX_3' | 'ASIANUX_3_64' | 'ASIANUX_4' | 'ASIANUX_4_64' | 'ASIANUX_5_64' | 'ASIANUX_7_64' | 'OPENSUSE' | 'OPENSUSE_64' | 'FEDORA' | 'FEDORA_64' | 'COREOS_64' | 'VMWARE_PHOTON_64' | 'OTHER_24X_LINUX' | 'OTHER_24X_LINUX_64' | 'OTHER_26X_LINUX' | 'OTHER_26X_LINUX_64' | 'OTHER_3X_LINUX' | 'OTHER_3X_LINUX_64' | 'OTHER_LINUX' | 'GENERIC_LINUX' | 'OTHER_LINUX_64' | 'SOLARIS_6' | 'SOLARIS_7' | 'SOLARIS_8' | 'SOLARIS_9' | 'SOLARIS_10' | 'SOLARIS_10_64' | 'SOLARIS_11_64' | 'OS2' | 'ECOMSTATION' | 'ECOMSTATION_2' | 'NETWARE_4' | 'NETWARE_5' | 'NETWARE_6' | 'OPENSERVER_5' | 'OPENSERVER_6' | 'UNIXWARE_7' | 'DARWIN' | 'DARWIN_64' | 'DARWIN_10' | 'DARWIN_10_64' | 'DARWIN_11' | 'DARWIN_11_64' | 'DARWIN_12_64' | 'DARWIN_13_64' | 'DARWIN_14_64' | 'DARWIN_15_64' | 'DARWIN_16_64' | 'VMKERNEL' | 'VMKERNEL_5' | 'VMKERNEL_6' | 'VMKERNEL_65' | 'OTHER' | 'OTHER_64';
 
 export type GuestPowerStateEnum = 'RUNNING' | 'SHUTTING_DOWN' | 'RESETTING' | 'STANDBY' | 'NOT_RUNNING' | 'UNAVAILABLE';
+
+export type HarnessConnection = {
+    /**
+     * In-cluster address of the AI reporting harness's HTTP wrapper (http_service.py in the waldur-ai-harness repo).
+     */
+    base_url?: string;
+    readonly signing_private_key_set: boolean;
+    readonly modified: string;
+};
 
 export type HelpdeskHealth = {
     provider_name: string;
@@ -22157,6 +22200,17 @@ export type PatchedGroupInvitationUpdateRequest = {
     allow_custom_project_details?: boolean;
 };
 
+export type PatchedHarnessConnectionRequest = {
+    /**
+     * In-cluster address of the AI reporting harness's HTTP wrapper (http_service.py in the waldur-ai-harness repo).
+     */
+    base_url?: string;
+    /**
+     * Base64-encoded raw Ed25519 private key bytes (see models.HarnessConnection).
+     */
+    signing_private_key?: string;
+};
+
 export type PatchedIdentityProviderRequest = {
     protected_fields?: Array<string>;
     allowed_redirects?: Array<string>;
@@ -29994,6 +30048,52 @@ export type ReportSectionRequest = {
     body: string;
 };
 
+export type ReportingFile = {
+    readonly uuid: string;
+    readonly name: string;
+    readonly file: string;
+};
+
+export type ReportingFileList = {
+    readonly uuid: string;
+    readonly name: string;
+    readonly file: string;
+    readonly created: string;
+    readonly session: string;
+    readonly prompt: string;
+    readonly title: string;
+};
+
+export type ReportingMessage = {
+    readonly uuid: string;
+    readonly session: string;
+    readonly prompt: string;
+    readonly title: string;
+    readonly answer: string;
+    status: ReportingMessageStatusEnum;
+    readonly progress: string;
+    readonly new_files: {
+        [key: string]: unknown;
+    };
+    readonly files: Array<ReportingFile>;
+    readonly error_message: string;
+    readonly created: string;
+};
+
+export type ReportingMessageStatusEnum = 'pending' | 'done' | 'failed';
+
+export type ReportingSession = {
+    readonly uuid: string;
+    readonly created: string;
+    readonly last_activity: string;
+    readonly message_count: number;
+    readonly first_prompt: string;
+    /**
+     * The first question's title, used as the conversation's label.
+     */
+    readonly title: string;
+};
+
 export type RequestType = {
     readonly url: string;
     readonly uuid: string;
@@ -35291,6 +35391,33 @@ export type Usage = {
 
 export type UsageLimitRestrictionEnum = 'paused' | 'downscaled';
 
+export type UsageStatsByUser = {
+    user: string | null;
+    full_name: string;
+    username: string | null;
+    input_tokens: number;
+    output_tokens: number;
+    requests: number;
+};
+
+export type UsageStatsDaily = {
+    date: string;
+    input_tokens: number;
+    output_tokens: number;
+    requests: number;
+};
+
+export type UsageStatsResponse = {
+    period_days: number;
+    total_input_tokens: number;
+    total_output_tokens: number;
+    total_requests: number;
+    total_cache_read_tokens: number;
+    total_cache_write_tokens: number;
+    daily: Array<UsageStatsDaily>;
+    by_user: Array<UsageStatsByUser>;
+};
+
 export type UsageTimeseriesBucket = {
     readonly billing_period: string;
     readonly usage: number;
@@ -38306,6 +38433,19 @@ export type ConstanceSettingsRequestForm = {
     AI_ASSISTANT_INJECTION_ALLOWLIST?: string;
     AI_ASSISTANT_NAME?: string;
     AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_ENABLED?: boolean;
+    AI_REPORTING_ENABLED_ROLES?: AireportingenabledrolesEnum;
+    AI_REPORTING_NAME?: string;
+    AI_REPORTING_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_LINK_DOMAINS?: string;
+    AI_REPORTING_HISTORY_QUESTIONS?: number;
+    AI_REPORTING_MAX_TURNS?: number;
+    AI_REPORTING_TOKEN_LIMIT_DAILY?: number;
+    AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET?: number;
+    AI_REPORTING_MAX_CONCURRENT_QUESTIONS?: number;
+    AI_REPORTING_MAX_QUESTIONS_PER_USER?: number;
+    AI_REPORTING_MESSAGE_RETENTION_DAYS?: number;
+    AI_REPORTING_FILE_RETENTION_DAYS?: number;
     ANONYMOUS_CHAT_USER_SLUG_SALT?: string;
     ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET?: string;
     ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES?: number;
@@ -38662,6 +38802,19 @@ export type ConstanceSettingsRequestMultipart = {
     AI_ASSISTANT_INJECTION_ALLOWLIST?: string;
     AI_ASSISTANT_NAME?: string;
     AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_ENABLED?: boolean;
+    AI_REPORTING_ENABLED_ROLES?: AireportingenabledrolesEnum;
+    AI_REPORTING_NAME?: string;
+    AI_REPORTING_CUSTOM_INSTRUCTIONS?: string;
+    AI_REPORTING_LINK_DOMAINS?: string;
+    AI_REPORTING_HISTORY_QUESTIONS?: number;
+    AI_REPORTING_MAX_TURNS?: number;
+    AI_REPORTING_TOKEN_LIMIT_DAILY?: number;
+    AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET?: number;
+    AI_REPORTING_MAX_CONCURRENT_QUESTIONS?: number;
+    AI_REPORTING_MAX_QUESTIONS_PER_USER?: number;
+    AI_REPORTING_MESSAGE_RETENTION_DAYS?: number;
+    AI_REPORTING_FILE_RETENTION_DAYS?: number;
     ANONYMOUS_CHAT_USER_SLUG_SALT?: string;
     ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET?: string;
     ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES?: number;
@@ -41837,6 +41990,196 @@ export type AffiliatedOrganizationsReportCountResponses = {
      */
     200: unknown;
 };
+
+export type AiReportingFilesListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * A page number within the paginated result set.
+         */
+        page?: number;
+        /**
+         * Number of results to return per page.
+         */
+        page_size?: number;
+    };
+    url: '/api/ai-reporting-files/';
+};
+
+export type AiReportingFilesListResponses = {
+    200: Array<ReportingFileList>;
+};
+
+export type AiReportingFilesListResponse = AiReportingFilesListResponses[keyof AiReportingFilesListResponses];
+
+export type AiReportingFilesDestroyData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/ai-reporting-files/{uuid}/';
+};
+
+export type AiReportingFilesDestroyResponses = {
+    /**
+     * No response body
+     */
+    204: void;
+};
+
+export type AiReportingFilesDestroyResponse = AiReportingFilesDestroyResponses[keyof AiReportingFilesDestroyResponses];
+
+export type AiReportingFilesRetrieveData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/ai-reporting-files/{uuid}/';
+};
+
+export type AiReportingFilesRetrieveResponses = {
+    200: ReportingFileList;
+};
+
+export type AiReportingFilesRetrieveResponse = AiReportingFilesRetrieveResponses[keyof AiReportingFilesRetrieveResponses];
+
+export type AiReportingHarnessConnectionRetrieveData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/ai-reporting-harness-connection/';
+};
+
+export type AiReportingHarnessConnectionRetrieveResponses = {
+    200: HarnessConnection;
+};
+
+export type AiReportingHarnessConnectionRetrieveResponse = AiReportingHarnessConnectionRetrieveResponses[keyof AiReportingHarnessConnectionRetrieveResponses];
+
+export type AiReportingHarnessConnectionPartialUpdateData = {
+    body?: PatchedHarnessConnectionRequest;
+    path?: never;
+    query?: never;
+    url: '/api/ai-reporting-harness-connection/';
+};
+
+export type AiReportingHarnessConnectionPartialUpdateResponses = {
+    200: HarnessConnection;
+};
+
+export type AiReportingHarnessConnectionPartialUpdateResponse = AiReportingHarnessConnectionPartialUpdateResponses[keyof AiReportingHarnessConnectionPartialUpdateResponses];
+
+export type AiReportingMessagesListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * A page number within the paginated result set.
+         */
+        page?: number;
+        /**
+         * Number of results to return per page.
+         */
+        page_size?: number;
+        /**
+         * Filter to one of the caller's own AI reporting sessions.
+         */
+        session?: string;
+    };
+    url: '/api/ai-reporting-messages/';
+};
+
+export type AiReportingMessagesListResponses = {
+    200: Array<ReportingMessage>;
+};
+
+export type AiReportingMessagesListResponse = AiReportingMessagesListResponses[keyof AiReportingMessagesListResponses];
+
+export type AiReportingMessagesRetrieveData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/ai-reporting-messages/{uuid}/';
+};
+
+export type AiReportingMessagesRetrieveResponses = {
+    200: ReportingMessage;
+};
+
+export type AiReportingMessagesRetrieveResponse = AiReportingMessagesRetrieveResponses[keyof AiReportingMessagesRetrieveResponses];
+
+export type AiReportingMessagesAskData = {
+    body: AskRequestRequest;
+    path?: never;
+    query?: never;
+    url: '/api/ai-reporting-messages/ask/';
+};
+
+export type AiReportingMessagesAskResponses = {
+    202: ReportingMessage;
+};
+
+export type AiReportingMessagesAskResponse = AiReportingMessagesAskResponses[keyof AiReportingMessagesAskResponses];
+
+export type AiReportingMessagesUsageStatsRetrieveData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Trailing window in days (1-365, default 30).
+         */
+        days?: number;
+    };
+    url: '/api/ai-reporting-messages/usage_stats/';
+};
+
+export type AiReportingMessagesUsageStatsRetrieveResponses = {
+    200: UsageStatsResponse;
+};
+
+export type AiReportingMessagesUsageStatsRetrieveResponse = AiReportingMessagesUsageStatsRetrieveResponses[keyof AiReportingMessagesUsageStatsRetrieveResponses];
+
+export type AiReportingSessionsListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * A page number within the paginated result set.
+         */
+        page?: number;
+        /**
+         * Number of results to return per page.
+         */
+        page_size?: number;
+    };
+    url: '/api/ai-reporting-sessions/';
+};
+
+export type AiReportingSessionsListResponses = {
+    200: Array<ReportingSession>;
+};
+
+export type AiReportingSessionsListResponse = AiReportingSessionsListResponses[keyof AiReportingSessionsListResponses];
+
+export type AiReportingSessionsRetrieveData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/ai-reporting-sessions/{uuid}/';
+};
+
+export type AiReportingSessionsRetrieveResponses = {
+    200: ReportingSession;
+};
+
+export type AiReportingSessionsRetrieveResponse = AiReportingSessionsRetrieveResponses[keyof AiReportingSessionsRetrieveResponses];
 
 export type AnonymousChatFeedbacksListData = {
     body?: never;

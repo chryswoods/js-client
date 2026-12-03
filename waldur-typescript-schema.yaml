@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.16
+  version: 8.1.3-openportal.17
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -3377,6 +3377,263 @@ paths:
       responses:
         '200':
           description: No response body
+  /api/ai-reporting-files/:
+    get:
+      operationId: ai_reporting_files_list
+      parameters:
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      tags:
+      - ai-reporting-files
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportingFileList'
+                description: ''
+          description: ''
+          headers:
+            x-result-count:
+              $ref: '#/components/headers/XResultCount'
+  /api/ai-reporting-files/{uuid}/:
+    get:
+      operationId: ai_reporting_files_retrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai-reporting-files
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportingFileList'
+          description: ''
+    delete:
+      operationId: ai_reporting_files_destroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai-reporting-files
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/ai-reporting-harness-connection/:
+    get:
+      operationId: ai_reporting_harness_connection_retrieve
+      tags:
+      - ai-reporting-harness-connection
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarnessConnection'
+          description: ''
+    patch:
+      operationId: ai_reporting_harness_connection_partial_update
+      tags:
+      - ai-reporting-harness-connection
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHarnessConnectionRequest'
+        required: false
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarnessConnection'
+          description: ''
+  /api/ai-reporting-messages/:
+    get:
+      operationId: ai_reporting_messages_list
+      parameters:
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      - in: query
+        name: session
+        schema:
+          type: string
+          format: uuid
+        description: Filter to one of the caller's own AI reporting sessions.
+        x-waldur-operation-id: ai_reporting_sessions_retrieve
+      tags:
+      - ai-reporting-messages
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportingMessage'
+                description: ''
+          description: ''
+          headers:
+            x-result-count:
+              $ref: '#/components/headers/XResultCount'
+  /api/ai-reporting-messages/{uuid}/:
+    get:
+      operationId: ai_reporting_messages_retrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai-reporting-messages
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportingMessage'
+          description: ''
+  /api/ai-reporting-messages/ask/:
+    post:
+      operationId: ai_reporting_messages_ask
+      description: Queues the question and returns immediately - poll the returned
+        message for the answer. Pass 'session' to continue a conversation or 'new_session'
+        to start one; one of the two is required.
+      summary: Ask the AI reporting harness a question
+      tags:
+      - ai-reporting-messages
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequestRequest'
+        required: true
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportingMessage'
+          description: ''
+  /api/ai-reporting-messages/usage_stats/:
+    get:
+      operationId: ai_reporting_messages_usage_stats_retrieve
+      description: Token usage totals and a daily trend across all users, not just
+        the caller.
+      summary: Site-wide AI reporting token usage
+      parameters:
+      - in: query
+        name: days
+        schema:
+          type: integer
+        description: Trailing window in days (1-365, default 30).
+      tags:
+      - ai-reporting-messages
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsageStatsResponse'
+          description: ''
+  /api/ai-reporting-sessions/:
+    get:
+      operationId: ai_reporting_sessions_list
+      parameters:
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      tags:
+      - ai-reporting-sessions
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportingSession'
+                description: ''
+          description: ''
+          headers:
+            x-result-count:
+              $ref: '#/components/headers/XResultCount'
+  /api/ai-reporting-sessions/{uuid}/:
+    get:
+      operationId: ai_reporting_sessions_retrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai-reporting-sessions
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportingSession'
+          description: ''
   /api/anonymous-chat-feedbacks/:
     get:
       operationId: anonymous_chat_feedbacks_list
@@ -121748,6 +122005,13 @@ components:
       - anonymous
       type: string
       description: ''
+    AIREPORTINGENABLEDROLESEnum:
+      enum:
+      - disabled
+      - staff
+      - staff_and_support
+      type: string
+      description: ''
     AccessProject:
       type: object
       properties:
@@ -126493,6 +126757,23 @@ components:
           description: Filter by offering name (case-insensitive substring match).
       required:
       - search
+      description: ''
+    AskRequestRequest:
+      type: object
+      properties:
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        session:
+          type: string
+          format: uuid
+          nullable: true
+        new_session:
+          type: boolean
+          default: false
+      required:
+      - prompt
       description: ''
     AssignmentBatch:
       type: object
@@ -136350,6 +136631,32 @@ components:
           type: string
         AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS:
           type: string
+        AI_REPORTING_ENABLED:
+          type: boolean
+        AI_REPORTING_ENABLED_ROLES:
+          $ref: '#/components/schemas/AIREPORTINGENABLEDROLESEnum'
+        AI_REPORTING_NAME:
+          type: string
+        AI_REPORTING_CUSTOM_INSTRUCTIONS:
+          type: string
+        AI_REPORTING_LINK_DOMAINS:
+          type: string
+        AI_REPORTING_HISTORY_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_TURNS:
+          type: integer
+        AI_REPORTING_TOKEN_LIMIT_DAILY:
+          type: integer
+        AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET:
+          type: integer
+        AI_REPORTING_MAX_CONCURRENT_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_QUESTIONS_PER_USER:
+          type: integer
+        AI_REPORTING_MESSAGE_RETENTION_DAYS:
+          type: integer
+        AI_REPORTING_FILE_RETENTION_DAYS:
+          type: integer
         ANONYMOUS_CHAT_USER_SLUG_SALT:
           type: string
         ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET:
@@ -137206,6 +137513,33 @@ components:
         AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS:
           type: string
           minLength: 1
+        AI_REPORTING_ENABLED:
+          type: boolean
+        AI_REPORTING_ENABLED_ROLES:
+          $ref: '#/components/schemas/AIREPORTINGENABLEDROLESEnum'
+        AI_REPORTING_NAME:
+          type: string
+        AI_REPORTING_CUSTOM_INSTRUCTIONS:
+          type: string
+          minLength: 1
+        AI_REPORTING_LINK_DOMAINS:
+          type: string
+        AI_REPORTING_HISTORY_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_TURNS:
+          type: integer
+        AI_REPORTING_TOKEN_LIMIT_DAILY:
+          type: integer
+        AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET:
+          type: integer
+        AI_REPORTING_MAX_CONCURRENT_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_QUESTIONS_PER_USER:
+          type: integer
+        AI_REPORTING_MESSAGE_RETENTION_DAYS:
+          type: integer
+        AI_REPORTING_FILE_RETENTION_DAYS:
+          type: integer
         ANONYMOUS_CHAT_USER_SLUG_SALT:
           type: string
         ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET:
@@ -147220,6 +147554,25 @@ components:
       - UNAVAILABLE
       type: string
       description: ''
+    HarnessConnection:
+      type: object
+      description: ''
+      properties:
+        base_url:
+          type: string
+          description: In-cluster address of the AI reporting harness's HTTP wrapper
+            (http_service.py in the waldur-ai-harness repo).
+          maxLength: 500
+        signing_private_key_set:
+          type: boolean
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - modified
+      - signing_private_key_set
     HelpdeskHealth:
       type: object
       properties:
@@ -171349,6 +171702,20 @@ components:
           description: Allow users to provide custom project name and description
             when accepting the invitation. If disabled, the project name is auto-generated
             from the template.
+    PatchedHarnessConnectionRequest:
+      type: object
+      description: ''
+      properties:
+        base_url:
+          type: string
+          minLength: 1
+          description: In-cluster address of the AI reporting harness's HTTP wrapper
+            (http_service.py in the waldur-ai-harness repo).
+          maxLength: 500
+        signing_private_key:
+          type: string
+          writeOnly: true
+          description: Base64-encoded raw Ed25519 private key bytes (see models.HarnessConnection).
     PatchedIdentityProviderRequest:
       type: object
       properties:
@@ -189694,6 +190061,158 @@ components:
       - body
       - header
       description: ''
+    ReportingFile:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        file:
+          type: string
+          format: uri
+          readOnly: true
+      required:
+      - file
+      - name
+      - uuid
+      description: ''
+    ReportingFileList:
+      type: object
+      description: ''
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        file:
+          type: string
+          format: uri
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        session:
+          type: string
+          format: uuid
+          readOnly: true
+        prompt:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+      required:
+      - created
+      - file
+      - name
+      - prompt
+      - session
+      - title
+      - uuid
+    ReportingMessage:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        session:
+          type: string
+          format: uuid
+          readOnly: true
+        prompt:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        answer:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ReportingMessageStatusEnum'
+          readOnly: true
+        progress:
+          type: string
+          readOnly: true
+        new_files:
+          type: object
+          additionalProperties: true
+          readOnly: true
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportingFile'
+          readOnly: true
+        error_message:
+          type: string
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - answer
+      - created
+      - error_message
+      - files
+      - new_files
+      - progress
+      - prompt
+      - session
+      - status
+      - title
+      - uuid
+      description: ''
+    ReportingMessageStatusEnum:
+      enum:
+      - pending
+      - done
+      - failed
+      type: string
+      description: ''
+    ReportingSession:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        last_activity:
+          type: string
+          format: date-time
+          readOnly: true
+        message_count:
+          type: integer
+          readOnly: true
+        first_prompt:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          description: The first question's title, used as the conversation's label.
+          readOnly: true
+      required:
+      - created
+      - first_prompt
+      - last_activity
+      - message_count
+      - title
+      - uuid
+      description: ''
     RequestType:
       type: object
       description: ''
@@ -201010,6 +201529,83 @@ components:
       - downscaled
       type: string
       description: ''
+    UsageStatsByUser:
+      type: object
+      properties:
+        user:
+          type: string
+          format: uuid
+          nullable: true
+        full_name:
+          type: string
+        username:
+          type: string
+          nullable: true
+        input_tokens:
+          type: integer
+        output_tokens:
+          type: integer
+        requests:
+          type: integer
+      required:
+      - full_name
+      - input_tokens
+      - output_tokens
+      - requests
+      - user
+      - username
+      description: ''
+    UsageStatsDaily:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        input_tokens:
+          type: integer
+        output_tokens:
+          type: integer
+        requests:
+          type: integer
+      required:
+      - date
+      - input_tokens
+      - output_tokens
+      - requests
+      description: ''
+    UsageStatsResponse:
+      type: object
+      description: ''
+      properties:
+        period_days:
+          type: integer
+        total_input_tokens:
+          type: integer
+        total_output_tokens:
+          type: integer
+        total_requests:
+          type: integer
+        total_cache_read_tokens:
+          type: integer
+        total_cache_write_tokens:
+          type: integer
+        daily:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageStatsDaily'
+        by_user:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageStatsByUser'
+      required:
+      - by_user
+      - daily
+      - period_days
+      - total_cache_read_tokens
+      - total_cache_write_tokens
+      - total_input_tokens
+      - total_output_tokens
+      - total_requests
     UsageTimeseriesBucket:
       type: object
       properties:
@@ -208040,6 +208636,33 @@ components:
         AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS:
           type: string
           minLength: 1
+        AI_REPORTING_ENABLED:
+          type: boolean
+        AI_REPORTING_ENABLED_ROLES:
+          $ref: '#/components/schemas/AIREPORTINGENABLEDROLESEnum'
+        AI_REPORTING_NAME:
+          type: string
+        AI_REPORTING_CUSTOM_INSTRUCTIONS:
+          type: string
+          minLength: 1
+        AI_REPORTING_LINK_DOMAINS:
+          type: string
+        AI_REPORTING_HISTORY_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_TURNS:
+          type: integer
+        AI_REPORTING_TOKEN_LIMIT_DAILY:
+          type: integer
+        AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET:
+          type: integer
+        AI_REPORTING_MAX_CONCURRENT_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_QUESTIONS_PER_USER:
+          type: integer
+        AI_REPORTING_MESSAGE_RETENTION_DAYS:
+          type: integer
+        AI_REPORTING_FILE_RETENTION_DAYS:
+          type: integer
         ANONYMOUS_CHAT_USER_SLUG_SALT:
           type: string
         ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET:
@@ -208897,6 +209520,33 @@ components:
         AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS:
           type: string
           minLength: 1
+        AI_REPORTING_ENABLED:
+          type: boolean
+        AI_REPORTING_ENABLED_ROLES:
+          $ref: '#/components/schemas/AIREPORTINGENABLEDROLESEnum'
+        AI_REPORTING_NAME:
+          type: string
+        AI_REPORTING_CUSTOM_INSTRUCTIONS:
+          type: string
+          minLength: 1
+        AI_REPORTING_LINK_DOMAINS:
+          type: string
+        AI_REPORTING_HISTORY_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_TURNS:
+          type: integer
+        AI_REPORTING_TOKEN_LIMIT_DAILY:
+          type: integer
+        AI_REPORTING_GLOBAL_DAILY_TOKEN_BUDGET:
+          type: integer
+        AI_REPORTING_MAX_CONCURRENT_QUESTIONS:
+          type: integer
+        AI_REPORTING_MAX_QUESTIONS_PER_USER:
+          type: integer
+        AI_REPORTING_MESSAGE_RETENTION_DAYS:
+          type: integer
+        AI_REPORTING_FILE_RETENTION_DAYS:
+          type: integer
         ANONYMOUS_CHAT_USER_SLUG_SALT:
           type: string
         ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET:
