@@ -4357,6 +4357,37 @@ export type CallRound = {
     status: RoundStatus;
 };
 
+export type CallSpendProfileDefault = {
+    readonly call_uuid: string;
+    /**
+     * How many equal-length periods each award is divided into.
+     */
+    count: number | null;
+    /**
+     * Each period's minimum as a percentage of the awarded amount; empty for no minimums.
+     */
+    minimums?: Array<number>;
+    /**
+     * Each period's maximum as a percentage of the awarded amount; empty for no maximums.
+     */
+    maximums?: Array<number>;
+};
+
+export type CallSpendProfileDefaultRequest = {
+    /**
+     * How many equal-length periods each award is divided into.
+     */
+    count: number | null;
+    /**
+     * Each period's minimum as a percentage of the awarded amount; empty for no minimums.
+     */
+    minimums?: Array<number>;
+    /**
+     * Each period's maximum as a percentage of the awarded amount; empty for no maximums.
+     */
+    maximums?: Array<number>;
+};
+
 export type CallStates = 'draft' | 'active' | 'archived';
 
 export type CallWorkflowStep = {
@@ -85080,6 +85111,54 @@ export type OpenportalAwardProjectHistoryRetrieveResponses = {
 };
 
 export type OpenportalAwardProjectHistoryRetrieveResponse = OpenportalAwardProjectHistoryRetrieveResponses[keyof OpenportalAwardProjectHistoryRetrieveResponses];
+
+export type OpenportalCallSpendProfilesDestroyData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-call-spend-profiles/{uuid}/';
+};
+
+export type OpenportalCallSpendProfilesDestroyResponses = {
+    /**
+     * No response body
+     */
+    204: void;
+};
+
+export type OpenportalCallSpendProfilesDestroyResponse = OpenportalCallSpendProfilesDestroyResponses[keyof OpenportalCallSpendProfilesDestroyResponses];
+
+export type OpenportalCallSpendProfilesRetrieveData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-call-spend-profiles/{uuid}/';
+};
+
+export type OpenportalCallSpendProfilesRetrieveResponses = {
+    200: CallSpendProfileDefault;
+};
+
+export type OpenportalCallSpendProfilesRetrieveResponse = OpenportalCallSpendProfilesRetrieveResponses[keyof OpenportalCallSpendProfilesRetrieveResponses];
+
+export type OpenportalCallSpendProfilesUpdateData = {
+    body: CallSpendProfileDefaultRequest;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-call-spend-profiles/{uuid}/';
+};
+
+export type OpenportalCallSpendProfilesUpdateResponses = {
+    200: CallSpendProfileDefault;
+};
+
+export type OpenportalCallSpendProfilesUpdateResponse = OpenportalCallSpendProfilesUpdateResponses[keyof OpenportalCallSpendProfilesUpdateResponses];
 
 export type OpenportalManagedProjectAccountingSummaryListData = {
     body?: never;

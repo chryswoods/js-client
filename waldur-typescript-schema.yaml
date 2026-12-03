@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.15
+  version: 8.1.3-openportal.16
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -71263,6 +71263,75 @@ paths:
               schema:
                 $ref: '#/components/schemas/ManagedProjectHistoryEntry'
           description: ''
+  /api/openportal-call-spend-profiles/{uuid}/:
+    get:
+      operationId: openportal_call_spend_profiles_retrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-call-spend-profiles
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSpendProfileDefault'
+          description: ''
+    put:
+      operationId: openportal_call_spend_profiles_update
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-call-spend-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CallSpendProfileDefaultRequest'
+        required: true
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSpendProfileDefault'
+          description: ''
+    delete:
+      operationId: openportal_call_spend_profiles_destroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-call-spend-profiles
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/openportal-managed-project-accounting-summary/:
     get:
       operationId: openportal_managed_project_accounting_summary_list
@@ -131713,6 +131782,70 @@ components:
       - url
       - uuid
       description: ''
+    CallSpendProfileDefault:
+      type: object
+      description: ''
+      properties:
+        call_uuid:
+          type: string
+          readOnly: true
+        count:
+          type: integer
+          maximum: 24
+          minimum: 1
+          nullable: true
+          description: How many equal-length periods each award is divided into.
+        minimums:
+          type: array
+          items:
+            type: number
+            format: double
+            maximum: 100
+            minimum: 0
+          description: Each period's minimum as a percentage of the awarded amount;
+            empty for no minimums.
+        maximums:
+          type: array
+          items:
+            type: number
+            format: double
+            maximum: 100
+            minimum: 0
+          description: Each period's maximum as a percentage of the awarded amount;
+            empty for no maximums.
+      required:
+      - call_uuid
+      - count
+    CallSpendProfileDefaultRequest:
+      type: object
+      description: ''
+      properties:
+        count:
+          type: integer
+          maximum: 24
+          minimum: 1
+          nullable: true
+          description: How many equal-length periods each award is divided into.
+        minimums:
+          type: array
+          items:
+            type: number
+            format: double
+            maximum: 100
+            minimum: 0
+          description: Each period's minimum as a percentage of the awarded amount;
+            empty for no minimums.
+        maximums:
+          type: array
+          items:
+            type: number
+            format: double
+            maximum: 100
+            minimum: 0
+          description: Each period's maximum as a percentage of the awarded amount;
+            empty for no maximums.
+      required:
+      - count
     CallStates:
       enum:
       - draft
