@@ -85047,6 +85047,10 @@ export type OpenportalAllocationBlocksListData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Blocks whose window holds this date (start inclusive, end exclusive).
+         */
+        covers?: string;
         customer_uuid?: string;
         offering_uuid?: string;
         /**
@@ -85071,6 +85075,10 @@ export type OpenportalAllocationBlocksCountData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Blocks whose window holds this date (start inclusive, end exclusive).
+         */
+        covers?: string;
         customer_uuid?: string;
         offering_uuid?: string;
         /**
