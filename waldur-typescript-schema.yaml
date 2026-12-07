@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.19
+  version: 8.1.3-openportal.20
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -70916,6 +70916,54 @@ paths:
               schema:
                 $ref: '#/components/schemas/AllocationBlockSummary'
           description: ''
+  /api/openportal-allocation-blocks/project_dates/:
+    get:
+      operationId: openportal_allocation_blocks_project_dates_retrieve
+      description: Whether a project's awards are in allocation blocks, and so what
+        dates the project may take. Open to anyone who can see the project.
+      parameters:
+      - in: query
+        name: project_uuid
+        schema:
+          type: string
+          format: uuid
+        description: The project (award).
+        required: true
+        x-waldur-operation-id: projects_retrieve
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectAllocationDates'
+          description: ''
+    head:
+      operationId: openportal_allocation_blocks_project_dates_count
+      description: Get number of items in the collection matching the request parameters.
+      parameters:
+      - in: query
+        name: project_uuid
+        schema:
+          type: string
+          format: uuid
+        description: The project (award).
+        required: true
+        x-waldur-operation-id: projects_retrieve
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          description: No response body
   /api/openportal-allocation-user-usage/:
     get:
       operationId: openportal_allocation_user_usage_list
@@ -124420,17 +124468,25 @@ components:
           type: string
           format: date
           nullable: true
+        joined:
+          type: string
+          format: date
+          description: 'When the award joined the site: the later of its project''s
+            start date and the first time the project held the site. It decides the
+            award''s block.'
         state:
           type: string
         allocation:
           type: number
           format: double
+          description: Its allocation; for a removed award, what it used.
         spent:
           type: number
           format: double
       required:
       - allocation
       - end_date
+      - joined
       - project_name
       - project_uuid
       - resource_name
@@ -177986,6 +178042,83 @@ components:
       - mean
       type: string
       description: ''
+    ProjectAllocationBlock:
+      type: object
+      description: ''
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+        offering_uuid:
+          type: string
+        offering_name:
+          type: string
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          description: Exclusive.
+        resource_uuid:
+          type: string
+          description: The award on that site.
+        joined:
+          type: string
+          format: date
+          description: When the award joined the site, which decides its block.
+        live:
+          type: boolean
+          description: False once the site has been removed from the project.
+      required:
+      - end_date
+      - joined
+      - live
+      - name
+      - offering_name
+      - offering_uuid
+      - resource_uuid
+      - start_date
+      - uuid
+    ProjectAllocationDates:
+      type: object
+      description: ''
+      properties:
+        project_uuid:
+          type: string
+        in_allocation_block:
+          type: boolean
+        earliest_start_date:
+          type: string
+          format: date
+          nullable: true
+          description: Its start date may not be earlier; null if free.
+        latest_start_date:
+          type: string
+          format: date
+          nullable: true
+          description: Its start date may not be later; null if free.
+        latest_end_date:
+          type: string
+          format: date
+          nullable: true
+          description: Its end date (exclusive) may not be later while it holds a
+            site in a block; null if free.
+        end_date_required:
+          type: boolean
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectAllocationBlock'
+      required:
+      - blocks
+      - earliest_start_date
+      - end_date_required
+      - in_allocation_block
+      - latest_end_date
+      - latest_start_date
+      - project_uuid
     ProjectAnswer:
       type: object
       description: ''

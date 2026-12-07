@@ -999,7 +999,14 @@ export type AllocationBlockAward = {
     project_name: string;
     start_date: string | null;
     end_date: string | null;
+    /**
+     * When the award joined the site: the later of its project's start date and the first time the project held the site. It decides the award's block.
+     */
+    joined: string;
     state: string;
+    /**
+     * Its allocation; for a removed award, what it used.
+     */
     allocation: number;
     spent: number;
 };
@@ -25189,6 +25196,49 @@ export type ProjectAffiliationUpdateRequest = {
 };
 
 export type ProjectAggregationEnum = 'sum' | 'mean';
+
+export type ProjectAllocationBlock = {
+    uuid: string;
+    name: string;
+    offering_uuid: string;
+    offering_name: string;
+    start_date: string;
+    /**
+     * Exclusive.
+     */
+    end_date: string;
+    /**
+     * The award on that site.
+     */
+    resource_uuid: string;
+    /**
+     * When the award joined the site, which decides its block.
+     */
+    joined: string;
+    /**
+     * False once the site has been removed from the project.
+     */
+    live: boolean;
+};
+
+export type ProjectAllocationDates = {
+    project_uuid: string;
+    in_allocation_block: boolean;
+    /**
+     * Its start date may not be earlier; null if free.
+     */
+    earliest_start_date: string | null;
+    /**
+     * Its start date may not be later; null if free.
+     */
+    latest_start_date: string | null;
+    /**
+     * Its end date (exclusive) may not be later while it holds a site in a block; null if free.
+     */
+    latest_end_date: string | null;
+    end_date_required: boolean;
+    blocks: Array<ProjectAllocationBlock>;
+};
 
 export type ProjectAnswer = {
     readonly project_uuid: string;
@@ -85132,6 +85182,43 @@ export type OpenportalAllocationBlocksSummaryRetrieveResponses = {
 };
 
 export type OpenportalAllocationBlocksSummaryRetrieveResponse = OpenportalAllocationBlocksSummaryRetrieveResponses[keyof OpenportalAllocationBlocksSummaryRetrieveResponses];
+
+export type OpenportalAllocationBlocksProjectDatesRetrieveData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The project (award).
+         */
+        project_uuid: string;
+    };
+    url: '/api/openportal-allocation-blocks/project_dates/';
+};
+
+export type OpenportalAllocationBlocksProjectDatesRetrieveResponses = {
+    200: ProjectAllocationDates;
+};
+
+export type OpenportalAllocationBlocksProjectDatesRetrieveResponse = OpenportalAllocationBlocksProjectDatesRetrieveResponses[keyof OpenportalAllocationBlocksProjectDatesRetrieveResponses];
+
+export type OpenportalAllocationBlocksProjectDatesCountData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The project (award).
+         */
+        project_uuid: string;
+    };
+    url: '/api/openportal-allocation-blocks/project_dates/';
+};
+
+export type OpenportalAllocationBlocksProjectDatesCountResponses = {
+    /**
+     * No response body
+     */
+    200: unknown;
+};
 
 export type OpenportalAllocationUserUsageListData = {
     body?: never;
