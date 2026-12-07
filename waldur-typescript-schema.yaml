@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.18
+  version: 8.1.3-openportal.19
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -70709,6 +70709,213 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProjectAccountingSummary'
           description: ''
+  /api/openportal-allocation-blocks/:
+    get:
+      operationId: openportal_allocation_blocks_list
+      parameters:
+      - in: query
+        name: customer_uuid
+        schema:
+          type: string
+          format: uuid
+        x-waldur-operation-id: customers_retrieve
+      - in: query
+        name: offering_uuid
+        schema:
+          type: string
+          format: uuid
+        x-waldur-operation-id: marketplace_provider_offerings_retrieve
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AllocationBlock'
+                description: ''
+          description: ''
+          headers:
+            x-result-count:
+              $ref: '#/components/headers/XResultCount'
+    post:
+      operationId: openportal_allocation_blocks_create
+      tags:
+      - openportal-allocation-blocks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllocationBlockRequest'
+        required: true
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationBlock'
+          description: ''
+    head:
+      operationId: openportal_allocation_blocks_count
+      parameters:
+      - in: query
+        name: customer_uuid
+        schema:
+          type: string
+          format: uuid
+        x-waldur-operation-id: customers_retrieve
+      - in: query
+        name: offering_uuid
+        schema:
+          type: string
+          format: uuid
+        x-waldur-operation-id: marketplace_provider_offerings_retrieve
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PageSize'
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          description: No response body
+      description: Get number of items in the collection matching the request parameters.
+  /api/openportal-allocation-blocks/{uuid}/:
+    get:
+      operationId: openportal_allocation_blocks_retrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationBlock'
+          description: ''
+    put:
+      operationId: openportal_allocation_blocks_update
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-allocation-blocks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllocationBlockRequest'
+        required: true
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationBlock'
+          description: ''
+    patch:
+      operationId: openportal_allocation_blocks_partial_update
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-allocation-blocks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAllocationBlockRequest'
+        required: false
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationBlock'
+          description: ''
+    delete:
+      operationId: openportal_allocation_blocks_destroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/openportal-allocation-blocks/{uuid}/summary/:
+    get:
+      operationId: openportal_allocation_blocks_summary_retrieve
+      description: How the organisation has allocated and used the block, in the site's
+        unit, with each award's allocation and use.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-allocation-blocks
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationBlockSummary'
+          description: ''
   /api/openportal-allocation-user-usage/:
     get:
       operationId: openportal_allocation_user_usage_list
@@ -124127,6 +124334,216 @@ components:
       - state
       - url
       - uuid
+    AllocationBlock:
+      type: object
+      description: ''
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        customer:
+          type: string
+          format: uuid
+        customer_name:
+          type: string
+          readOnly: true
+        offering:
+          type: string
+          format: uuid
+        offering_name:
+          type: string
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+          description: The budget, in the site's allocation unit.
+        units:
+          type: string
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          description: 'Exclusive, as project end dates: awards must end by then,
+            and the budget''s last day is the day before.'
+        created_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - created
+      - created_by
+      - customer
+      - customer_name
+      - end_date
+      - modified
+      - name
+      - offering
+      - offering_name
+      - start_date
+      - units
+      - uuid
+    AllocationBlockAward:
+      type: object
+      description: ''
+      properties:
+        resource_uuid:
+          type: string
+        resource_name:
+          type: string
+        project_uuid:
+          type: string
+        project_name:
+          type: string
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        state:
+          type: string
+        allocation:
+          type: number
+          format: double
+        spent:
+          type: number
+          format: double
+      required:
+      - allocation
+      - end_date
+      - project_name
+      - project_uuid
+      - resource_name
+      - resource_uuid
+      - spent
+      - start_date
+      - state
+    AllocationBlockRequest:
+      type: object
+      description: ''
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        customer:
+          type: string
+          format: uuid
+        offering:
+          type: string
+          format: uuid
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+          description: The budget, in the site's allocation unit.
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          description: 'Exclusive, as project end dates: awards must end by then,
+            and the budget''s last day is the day before.'
+      required:
+      - amount
+      - customer
+      - end_date
+      - name
+      - offering
+      - start_date
+    AllocationBlockSummary:
+      type: object
+      description: ''
+      properties:
+        status:
+          $ref: '#/components/schemas/AllocationBlockSummaryStatusEnum'
+        units:
+          type: string
+        amount:
+          type: number
+          format: double
+        allocated:
+          type: number
+          format: double
+        unallocated:
+          type: number
+          format: double
+          description: What is left to allocate to awards.
+        spent:
+          type: number
+          format: double
+          description: What the awards have used.
+        unspent:
+          type: number
+          format: double
+          description: Allocated to awards but not yet used.
+        days_total:
+          type: integer
+        days_left:
+          type: integer
+        expected_spent:
+          type: number
+          format: double
+          description: The budget spread evenly over the block, to today.
+        projected_spent:
+          type: number
+          format: double
+          nullable: true
+          description: At the rate spent so far, what will be spent by the end.
+        projected_unspent:
+          type: number
+          format: double
+          nullable: true
+          description: The budget less what is projected to be spent by the end.
+        award_count:
+          type: integer
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllocationBlockAward'
+      required:
+      - allocated
+      - amount
+      - award_count
+      - awards
+      - days_left
+      - days_total
+      - expected_spent
+      - projected_spent
+      - projected_unspent
+      - spent
+      - status
+      - unallocated
+      - units
+      - unspent
+    AllocationBlockSummaryStatusEnum:
+      enum:
+      - upcoming
+      - active
+      - ended
+      type: string
+      description: ''
     AllocationCandidatesResponse:
       type: object
       description: ''
@@ -170627,6 +171044,33 @@ components:
         address:
           type: string
           maxLength: 300
+    PatchedAllocationBlockRequest:
+      type: object
+      description: ''
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        customer:
+          type: string
+          format: uuid
+        offering:
+          type: string
+          format: uuid
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+          description: The budget, in the site's allocation unit.
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          description: 'Exclusive, as project end dates: awards must end by then,
+            and the budget''s last day is the day before.'
     PatchedAllocationRequest:
       type: object
       description: ''

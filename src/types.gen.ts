@@ -970,6 +970,92 @@ export type Allocation = {
     readonly is_limit_based: boolean | null;
 };
 
+export type AllocationBlock = {
+    readonly uuid: string;
+    name: string;
+    customer: string;
+    readonly customer_name: string;
+    offering: string;
+    readonly offering_name: string;
+    /**
+     * The budget, in the site's allocation unit.
+     */
+    amount: string;
+    readonly units: string;
+    start_date: string;
+    /**
+     * Exclusive, as project end dates: awards must end by then, and the budget's last day is the day before.
+     */
+    end_date: string;
+    readonly created_by: string | null;
+    readonly created: string;
+    readonly modified: string;
+};
+
+export type AllocationBlockAward = {
+    resource_uuid: string;
+    resource_name: string;
+    project_uuid: string;
+    project_name: string;
+    start_date: string | null;
+    end_date: string | null;
+    state: string;
+    allocation: number;
+    spent: number;
+};
+
+export type AllocationBlockRequest = {
+    name: string;
+    customer: string;
+    offering: string;
+    /**
+     * The budget, in the site's allocation unit.
+     */
+    amount: string;
+    start_date: string;
+    /**
+     * Exclusive, as project end dates: awards must end by then, and the budget's last day is the day before.
+     */
+    end_date: string;
+};
+
+export type AllocationBlockSummary = {
+    status: AllocationBlockSummaryStatusEnum;
+    units: string;
+    amount: number;
+    allocated: number;
+    /**
+     * What is left to allocate to awards.
+     */
+    unallocated: number;
+    /**
+     * What the awards have used.
+     */
+    spent: number;
+    /**
+     * Allocated to awards but not yet used.
+     */
+    unspent: number;
+    days_total: number;
+    days_left: number;
+    /**
+     * The budget spread evenly over the block, to today.
+     */
+    expected_spent: number;
+    /**
+     * At the rate spent so far, what will be spent by the end.
+     */
+    projected_spent: number | null;
+    /**
+     * The budget less what is projected to be spent by the end.
+     */
+    projected_unspent: number | null;
+    award_count: number;
+    awards: Array<AllocationBlockAward>;
+};
+
+export type AllocationBlockSummaryStatusEnum = 'upcoming' | 'active' | 'ended';
+
 export type AllocationCandidatesResponse = {
     /**
      * Total number of allocation candidates Placement returned.
@@ -21549,6 +21635,21 @@ export type PatchedAffiliatedOrganizationRequest = {
     homepage?: string;
     country?: string;
     address?: string;
+};
+
+export type PatchedAllocationBlockRequest = {
+    name?: string;
+    customer?: string;
+    offering?: string;
+    /**
+     * The budget, in the site's allocation unit.
+     */
+    amount?: string;
+    start_date?: string;
+    /**
+     * Exclusive, as project end dates: awards must end by then, and the budget's last day is the day before.
+     */
+    end_date?: string;
 };
 
 export type PatchedAllocationRequest = {
@@ -84891,6 +84992,146 @@ export type OpenportalAccountingSummaryRetrieveResponses = {
 };
 
 export type OpenportalAccountingSummaryRetrieveResponse = OpenportalAccountingSummaryRetrieveResponses[keyof OpenportalAccountingSummaryRetrieveResponses];
+
+export type OpenportalAllocationBlocksListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        customer_uuid?: string;
+        offering_uuid?: string;
+        /**
+         * A page number within the paginated result set.
+         */
+        page?: number;
+        /**
+         * Number of results to return per page.
+         */
+        page_size?: number;
+    };
+    url: '/api/openportal-allocation-blocks/';
+};
+
+export type OpenportalAllocationBlocksListResponses = {
+    200: Array<AllocationBlock>;
+};
+
+export type OpenportalAllocationBlocksListResponse = OpenportalAllocationBlocksListResponses[keyof OpenportalAllocationBlocksListResponses];
+
+export type OpenportalAllocationBlocksCountData = {
+    body?: never;
+    path?: never;
+    query?: {
+        customer_uuid?: string;
+        offering_uuid?: string;
+        /**
+         * A page number within the paginated result set.
+         */
+        page?: number;
+        /**
+         * Number of results to return per page.
+         */
+        page_size?: number;
+    };
+    url: '/api/openportal-allocation-blocks/';
+};
+
+export type OpenportalAllocationBlocksCountResponses = {
+    /**
+     * No response body
+     */
+    200: unknown;
+};
+
+export type OpenportalAllocationBlocksCreateData = {
+    body: AllocationBlockRequest;
+    path?: never;
+    query?: never;
+    url: '/api/openportal-allocation-blocks/';
+};
+
+export type OpenportalAllocationBlocksCreateResponses = {
+    201: AllocationBlock;
+};
+
+export type OpenportalAllocationBlocksCreateResponse = OpenportalAllocationBlocksCreateResponses[keyof OpenportalAllocationBlocksCreateResponses];
+
+export type OpenportalAllocationBlocksDestroyData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-allocation-blocks/{uuid}/';
+};
+
+export type OpenportalAllocationBlocksDestroyResponses = {
+    /**
+     * No response body
+     */
+    204: void;
+};
+
+export type OpenportalAllocationBlocksDestroyResponse = OpenportalAllocationBlocksDestroyResponses[keyof OpenportalAllocationBlocksDestroyResponses];
+
+export type OpenportalAllocationBlocksRetrieveData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-allocation-blocks/{uuid}/';
+};
+
+export type OpenportalAllocationBlocksRetrieveResponses = {
+    200: AllocationBlock;
+};
+
+export type OpenportalAllocationBlocksRetrieveResponse = OpenportalAllocationBlocksRetrieveResponses[keyof OpenportalAllocationBlocksRetrieveResponses];
+
+export type OpenportalAllocationBlocksPartialUpdateData = {
+    body?: PatchedAllocationBlockRequest;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-allocation-blocks/{uuid}/';
+};
+
+export type OpenportalAllocationBlocksPartialUpdateResponses = {
+    200: AllocationBlock;
+};
+
+export type OpenportalAllocationBlocksPartialUpdateResponse = OpenportalAllocationBlocksPartialUpdateResponses[keyof OpenportalAllocationBlocksPartialUpdateResponses];
+
+export type OpenportalAllocationBlocksUpdateData = {
+    body: AllocationBlockRequest;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-allocation-blocks/{uuid}/';
+};
+
+export type OpenportalAllocationBlocksUpdateResponses = {
+    200: AllocationBlock;
+};
+
+export type OpenportalAllocationBlocksUpdateResponse = OpenportalAllocationBlocksUpdateResponses[keyof OpenportalAllocationBlocksUpdateResponses];
+
+export type OpenportalAllocationBlocksSummaryRetrieveData = {
+    body?: never;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-allocation-blocks/{uuid}/summary/';
+};
+
+export type OpenportalAllocationBlocksSummaryRetrieveResponses = {
+    200: AllocationBlockSummary;
+};
+
+export type OpenportalAllocationBlocksSummaryRetrieveResponse = OpenportalAllocationBlocksSummaryRetrieveResponses[keyof OpenportalAllocationBlocksSummaryRetrieveResponses];
 
 export type OpenportalAllocationUserUsageListData = {
     body?: never;
