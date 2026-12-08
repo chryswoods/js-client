@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.22
+  version: 8.1.3-openportal.23
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -132320,6 +132320,12 @@ components:
         is_required:
           type: boolean
           description: If True, every proposal must include this resource type
+        option_bounds:
+          type: object
+          additionalProperties: true
+          description: 'Per numeric option of the offering, a default and a min and
+            max for what an applicant requests, e.g. {"allocation": {"default": 10000,
+            "min": 1000, "max": 10000}}. Call managers are not bound by it.'
         requested_offering:
           type: string
           format: uri
@@ -132389,6 +132395,12 @@ components:
         is_required:
           type: boolean
           description: If True, every proposal must include this resource type
+        option_bounds:
+          type: object
+          additionalProperties: true
+          description: 'Per numeric option of the offering, a default and a min and
+            max for what an applicant requests, e.g. {"allocation": {"default": 10000,
+            "min": 1000, "max": 10000}}. Call managers are not bound by it.'
         requested_offering:
           type: string
           format: uri
@@ -171541,6 +171553,12 @@ components:
         is_required:
           type: boolean
           description: If True, every proposal must include this resource type
+        option_bounds:
+          type: object
+          additionalProperties: true
+          description: 'Per numeric option of the offering, a default and a min and
+            max for what an applicant requests, e.g. {"allocation": {"default": 10000,
+            "min": 1000, "max": 10000}}. Call managers are not bound by it.'
         requested_offering:
           type: string
           format: uri

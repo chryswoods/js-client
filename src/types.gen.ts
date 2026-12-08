@@ -4353,6 +4353,12 @@ export type CallResourceTemplate = {
      * If True, every proposal must include this resource type
      */
     is_required?: boolean;
+    /**
+     * Per numeric option of the offering, a default and a min and max for what an applicant requests, e.g. {"allocation": {"default": 10000, "min": 1000, "max": 10000}}. Call managers are not bound by it.
+     */
+    option_bounds?: {
+        [key: string]: unknown;
+    };
     requested_offering: string;
     readonly requested_offering_name: string;
     readonly requested_offering_uuid: string;
@@ -4377,6 +4383,12 @@ export type CallResourceTemplateRequest = {
      * If True, every proposal must include this resource type
      */
     is_required?: boolean;
+    /**
+     * Per numeric option of the offering, a default and a min and max for what an applicant requests, e.g. {"allocation": {"default": 10000, "min": 1000, "max": 10000}}. Call managers are not bound by it.
+     */
+    option_bounds?: {
+        [key: string]: unknown;
+    };
     requested_offering: string;
 };
 
@@ -21907,6 +21919,12 @@ export type PatchedCallResourceTemplateRequest = {
      * If True, every proposal must include this resource type
      */
     is_required?: boolean;
+    /**
+     * Per numeric option of the offering, a default and a min and max for what an applicant requests, e.g. {"allocation": {"default": 10000, "min": 1000, "max": 10000}}. Call managers are not bound by it.
+     */
+    option_bounds?: {
+        [key: string]: unknown;
+    };
     requested_offering?: string;
 };
 
