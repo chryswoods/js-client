@@ -1076,6 +1076,30 @@ export type AllocationCandidatesResponse = {
     };
 };
 
+export type AllocationMoveRequest = {
+    /**
+     * The award to take the allocation from.
+     */
+    from_resource_uuid: string;
+    /**
+     * The award to give it to.
+     */
+    to_resource_uuid: string;
+    /**
+     * How much to move, in the site's unit; no more than the first award's allocation less what it has used.
+     */
+    amount: string;
+};
+
+export type AllocationMoveResult = {
+    units: string;
+    amount: number;
+    from_resource_uuid: string;
+    from_allocation: number;
+    to_resource_uuid: string;
+    to_allocation: number;
+};
+
 export type AllocationRequest = {
     name: string;
     description?: string;
@@ -85175,6 +85199,21 @@ export type OpenportalAllocationBlocksUpdateResponses = {
 };
 
 export type OpenportalAllocationBlocksUpdateResponse = OpenportalAllocationBlocksUpdateResponses[keyof OpenportalAllocationBlocksUpdateResponses];
+
+export type OpenportalAllocationBlocksMoveAllocationData = {
+    body: AllocationMoveRequest;
+    path: {
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/openportal-allocation-blocks/{uuid}/move_allocation/';
+};
+
+export type OpenportalAllocationBlocksMoveAllocationResponses = {
+    200: AllocationMoveResult;
+};
+
+export type OpenportalAllocationBlocksMoveAllocationResponse = OpenportalAllocationBlocksMoveAllocationResponses[keyof OpenportalAllocationBlocksMoveAllocationResponses];
 
 export type OpenportalAllocationBlocksSummaryRetrieveData = {
     body?: never;

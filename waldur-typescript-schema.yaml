@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.21
+  version: 8.1.3-openportal.22
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -70903,6 +70903,39 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/openportal-allocation-blocks/{uuid}/move_allocation/:
+    post:
+      operationId: openportal_allocation_blocks_move_allocation
+      description: 'Move allocation from one live award in the block to another: the
+        first is lowered and the second raised by the same, so the block''s total
+        is unchanged. Only the first award''s unspent allocation can move. For staff,
+        and for those who may update both awards'' options.'
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - openportal-allocation-blocks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllocationMoveRequest'
+        required: true
+      security:
+      - waldurTokenAuth: []
+      - waldurPATAuth: []
+      - waldurOIDCAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationMoveResult'
+          description: ''
   /api/openportal-allocation-blocks/{uuid}/summary/:
     get:
       operationId: openportal_allocation_blocks_summary_retrieve
@@ -124628,6 +124661,54 @@ components:
       required:
       - candidate_count
       - provider_summaries
+    AllocationMoveRequest:
+      type: object
+      description: ''
+      properties:
+        from_resource_uuid:
+          type: string
+          format: uuid
+          description: The award to take the allocation from.
+        to_resource_uuid:
+          type: string
+          format: uuid
+          description: The award to give it to.
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+          description: How much to move, in the site's unit; no more than the first
+            award's allocation less what it has used.
+      required:
+      - amount
+      - from_resource_uuid
+      - to_resource_uuid
+    AllocationMoveResult:
+      type: object
+      description: ''
+      properties:
+        units:
+          type: string
+        amount:
+          type: number
+          format: double
+        from_resource_uuid:
+          type: string
+        from_allocation:
+          type: number
+          format: double
+        to_resource_uuid:
+          type: string
+        to_allocation:
+          type: number
+          format: double
+      required:
+      - amount
+      - from_allocation
+      - from_resource_uuid
+      - to_allocation
+      - to_resource_uuid
+      - units
     AllocationRequest:
       type: object
       description: ''
