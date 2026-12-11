@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Waldur API
-  version: 8.1.3-openportal.23
+  version: 8.1.3-openportal.24
 paths:
   /_matrix/app/v1/ping:
     post:
@@ -196452,6 +196452,12 @@ components:
           type: string
         SAMLRequest:
           type: string
+        RelayState:
+          type: string
+        SigAlg:
+          type: string
+        Signature:
+          type: string
       description: ''
     Saml2LogoutCompleteRequest:
       type: object
@@ -196462,6 +196468,12 @@ components:
         SAMLRequest:
           type: string
           minLength: 1
+        RelayState:
+          type: string
+        SigAlg:
+          type: string
+        Signature:
+          type: string
       description: ''
     Saml2Provider:
       type: object

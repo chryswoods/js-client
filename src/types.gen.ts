@@ -32942,11 +32942,17 @@ export type Saml2LoginRequest = {
 export type Saml2LogoutComplete = {
     SAMLResponse?: string;
     SAMLRequest?: string;
+    RelayState?: string;
+    SigAlg?: string;
+    Signature?: string;
 };
 
 export type Saml2LogoutCompleteRequest = {
     SAMLResponse?: string;
     SAMLRequest?: string;
+    RelayState?: string;
+    SigAlg?: string;
+    Signature?: string;
 };
 
 export type Saml2Provider = {
